@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffb6c1;
+  font-family: "Comic Sans MS", cursive;
+  overflow-x: hidden;
+}
+
+/* Заголовок */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: pink;
+}
+
+.title {
+  font-size: 2.5em;
+  color: #ff1493;
+  animation: glow 2s infinite alternate;
+  position: relative;
+  text-shadow: 0 0 10px #fff;
+}
+
+/* Контент */
+.content {
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.text {
+  font-size: 1.3em;
+  margin: 40px 0;
+  color: white;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 1s forwards;
+}
+
+.text:nth-child(1) { animation-delay: 0.5s; }
+.text:nth-child(3) { animation-delay: 1.5s; }
+.text:nth-child(5) { animation-delay: 2.5s; }
+.text:nth-child(7) { animation-delay: 3.5s; }
+.text:nth-child(9) { animation-delay: 4.5s; }
+
+/* Декор между абзацами */
+.decor {
+  text-align: center;
+  font-size: 2em;
+  margin: 20px 0;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: popIn 1s forwards;
+  animation-delay: 1s;
+}
+
+.decor span {
+  display: inline-block;
+  animation: float 3s infinite ease-in-out, colorPulse 3s infinite alternate;
+}
+
+/* Фото */
+.photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 50px 0;
+}
+
+.photo-block {
+  position: relative;
+  display: inline-block;
+}
+
+.photo-block img {
+  width: 200px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.sticker {
+  position: absolute;
+  font-size: 2em;
+  animation: float 3s infinite ease-in-out;
+}
+
+.sticker:nth-child(2) { top: -20px; left: -20px; }
+.sticker:nth-child(3) { bottom: -20px; right: -20px; }
+
+/* Анимации */
+@keyframes glow {
+  from { text-shadow: 0 0 5px #fff; }
+  to { text-shadow: 0 0 20px #ff69b4; }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes colorPulse {
+  0% { color: #ff69b4; }
+  50% { color: #fff; }
+  100% { color: #ff1493; }
+}
+
+/* Падающие сердечки */
+.hearts::before, .hearts::after {
+  content: "💖 💕 💘 💝 ✨ 🌸";
+  position: fixed;
+  font-size: 2em;
+  width: 100%;
+  height: 100%;
+  top: -100%;
+  left: 0;
+  animation: fall 10s linear infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hearts::after {
+  animation-delay: 5s;
+}
+
+@keyframes fall {
+  to { top: 100%; }
+}
